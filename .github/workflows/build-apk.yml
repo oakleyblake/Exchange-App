@@ -20,20 +20,6 @@ jobs:
           mkdir -p app-source
           unzip -o RateBoardAndroid-source.zip -d app-source
       
-      - name: Fix status text line break
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          path = Path("app-source/RateBoardAndroid/app/src/main/java/com/example/rateboard/MainActivity.java")
-          source = path.read_text()
-          old = 'statusText.setText(state+"\nLast successful update: "'
-          new = 'statusText.setText(state+"\\nLast successful update: "'
-          if old not in source:
-              raise SystemExit("Expected broken status text was not found; no changes made.")
-          path.write_text(source.replace(old, new, 1))
-          print("Fixed the status text line break.")
-          PY
-
       - name: Print MainActivity source
         run: |
           cat app-source/RateBoardAndroid/app/src/main/java/com/example/rateboard/MainActivity.java
