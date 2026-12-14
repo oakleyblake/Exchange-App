@@ -19,11 +19,7 @@ jobs:
         run: |
           mkdir -p app-source
           unzip -o RateBoardAndroid-source.zip -d app-source
-      
-      - name: Print MainActivity source
-        run: |
-          cat app-source/RateBoardAndroid/app/src/main/java/com/example/rateboard/MainActivity.java
-          
+
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
@@ -48,3 +44,4 @@ jobs:
         with:
           name: RateBoard-APK
           path: app-source/RateBoardAndroid/app/build/outputs/apk/debug/app-debug.apk
+
