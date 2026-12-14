@@ -33,6 +33,11 @@ jobs:
           path.write_text(source.replace(old, new, 1))
           print("Fixed the status text line break.")
           PY
+
+      - name: Print MainActivity source
+        run: |
+          cat app-source/RateBoardAndroid/app/src/main/java/com/example/rateboard/MainActivity.java
+          
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
