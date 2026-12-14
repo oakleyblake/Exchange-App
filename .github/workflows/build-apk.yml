@@ -19,11 +19,20 @@ jobs:
         run: |
           mkdir -p app-source
           unzip -o RateBoardAndroid-source.zip -d app-source
-     
-      - name: Print broken Java section
+      
+      - name: Fix status text line break
         run: |
-          nl -ba app-source/RateBoardAndroid/app/src/main/java/com/example/rateboard/MainActivity.java | sed -n '140,155p'
-     
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("app-source/RateBoardAndroid/app/src/main/java/com/example/rateboard/MainActivity.java")
+          source = path.read_text()
+          old = 'statusText.setText(state+"\nLast successful update: "'
+          new = 'statusText.setText(state+"\\nLast successful update: "'
+          if old not in source:
+              raise SystemExit("Expected broken status text was not found; no changes made.")
+          path.write_text(source.replace(old, new, 1))
+          print("Fixed the status text line break.")
+          PY
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
