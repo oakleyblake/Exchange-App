@@ -19,7 +19,11 @@ jobs:
         run: |
           mkdir -p app-source
           unzip -o RateBoardAndroid-source.zip -d app-source
-
+     
+      - name: Print broken Java section
+        run: |
+          nl -ba app-source/RateBoardAndroid/app/src/main/java/com/example/rateboard/MainActivity.java | sed -n '140,155p'
+     
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
